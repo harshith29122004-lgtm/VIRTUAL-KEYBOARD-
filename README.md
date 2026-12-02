@@ -1,5 +1,12 @@
 # Virtual Keyboard
 
+> **[▶ Open AirKeys demo](https://harshith29122004-lgtm.github.io/portfolio/demos/airkeys.html)** · [Engineering case studies](https://harshith29122004-lgtm.github.io/portfolio/#work) · [Automated checks](https://github.com/harshith29122004-lgtm/VIRTUAL-KEYBOARD-/actions)
+>
+> Try manual typing or enable the camera to explore gesture input. Browser companion; manual input verified, camera inference not independently verified.
+
+[![Actual browser capture of AirKeys](https://raw.githubusercontent.com/harshith29122004-lgtm/portfolio/main/assets/screenshots/airkeys.webp)](https://harshith29122004-lgtm.github.io/portfolio/demos/airkeys.html)
+
+
 A touchless virtual keyboard built with **Python, OpenCV, and MediaPipe**. The application uses a webcam to track one hand and lets you select on-screen keys with finger gestures.
 
 ## Features
