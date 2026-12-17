@@ -1,6 +1,7 @@
 import unittest
 
-from main import KEY_ROWS, build_key_rectangles, point_in_rect
+from main import KEY_ROWS, build_key_rectangles, point_in_rect, main
+from unittest.mock import patch, Mock
 
 
 class KeyboardGeometryTests(unittest.TestCase):
@@ -24,6 +25,14 @@ class KeyboardGeometryTests(unittest.TestCase):
                     self.assertGreater(y2, y1, key)
                     self.assertLessEqual(x2, width - 35, key)
                     self.assertLessEqual(y2, height, key)
+
+    def test_camera_failure_releases_device(self):
+        camera = Mock()
+        camera.isOpened.return_value = False
+        with patch("main.cv2.VideoCapture", return_value=camera):
+            with self.assertRaises(RuntimeError):
+                main()
+        camera.release.assert_called_once_with()
 
     def test_point_inside_and_outside_rectangle(self):
         rectangle = (10, 20, 50, 60)

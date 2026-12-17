@@ -96,6 +96,7 @@ def draw_keyboard(frame, rectangles, hovered_key, typed_text):
 def main():
     camera = cv2.VideoCapture(0)
     if not camera.isOpened():
+        camera.release()
         raise RuntimeError(
             "Could not open the webcam. Check camera permissions or try another camera index."
         )
@@ -105,7 +106,7 @@ def main():
 
     typed_text = ""
     last_press_time = 0.0
-    pinch_was_active = False
+    pinch_was_active = True  # Require an observed open hand before first keypress.
     press_cooldown = 0.45
 
     try:
@@ -157,7 +158,7 @@ def main():
                     cv2.circle(frame, finger_point, 10, ACCENT, -1, cv2.LINE_AA)
                     cv2.circle(frame, finger_point, 17, (255, 255, 255), 2, cv2.LINE_AA)
 
-                    now = time.time()
+                    now = time.monotonic()
                     if (
                         hovered_key
                         and pinch_active
@@ -174,7 +175,8 @@ def main():
 
                     pinch_was_active = pinch_active
                 else:
-                    pinch_was_active = False
+                    # Tracking loss is not a release gesture. Require an open hand.
+                    pinch_was_active = True
 
                 draw_keyboard(frame, rectangles, hovered_key, typed_text)
 
@@ -197,3 +199,4 @@ if __name__ == "__main__":
     except Exception as error:
         print(f"Error: {error}")
         print("Tip: install the dependencies and make sure your webcam is available.")
+        raise SystemExit(1) from error
